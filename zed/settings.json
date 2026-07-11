@@ -1,0 +1,121 @@
+// Zed settings
+//
+// For information on how to configure Zed, see the Zed
+// documentation: https://zed.dev/docs/configuring-zed
+//
+// To see all of Zed's default settings without changing your
+// custom settings, run `zed: open default settings` from the
+// command palette (cmd-shift-p / ctrl-shift-p)
+{
+    "project_panel": {
+        "dock": "left",
+        "indent_size": 16,
+    },
+    "outline_panel": {
+        "dock": "left",
+    },
+    "collaboration_panel": {
+        "dock": "left",
+    },
+    "agent": {
+        "dock": "right",
+        "favorite_models": [],
+        "model_parameters": [],
+    },
+    "git_panel": {
+        "dock": "left",
+    },
+    "telemetry": {
+        "diagnostics": false,
+        "metrics": false,
+    },
+    "session": {
+        "trust_all_worktrees": true,
+    },
+
+    "line_numbers": "relative",
+    "colorize_brackets": true,
+    "inlay_hints": {
+        "enabled": true,
+        "show_type_hints": true,
+        "show_parameter_hints": true,
+        "show_other_hints": true,
+        "show_background": false,
+        "edit_debounce_ms": 700,
+        "scroll_debounce_ms": 50,
+        "toggle_on_modifiers_press": null,
+    },
+    "edit_predictions": {
+        "disabled_globs": [],
+        "mode": "subtle",
+    },
+
+    "show_wrap_guides": true,
+    "wrap_guides": [80, 100], // Example: 80 and 100 character guides
+    "soft_wrap": "preferred_line_length", // Wraps text at the guide
+
+    "base_keymap": "VSCode",
+    "vim_mode": true,
+    "use_multiline_find": true,
+    "vertical_scroll_margin": 20,
+    "tab_size": 4,
+    "hard_tabs": false,
+
+    "ui_font_family": "JetBrains Mono",
+    "buffer_font_family": "JetBrains Mono",
+    "ui_font_size": 16,
+    "buffer_font_size": 15,
+    "theme": {
+        "mode": "system",
+        "light": "Github Light (custom)",
+        "dark": "Github Dark Dimmed (custom)",
+    },
+    "tab_bar": {
+        "show": true,
+        "show_nav_history_buttons": false,
+    },
+    "tabs": {
+        "file_icons": true,
+        "git_status": true,
+    },
+
+    "languages": {
+        "Go": {
+            "language_servers": ["gopls", "golangci-lint"],
+        },
+        "Python": {
+            "language_servers": ["!basedpyright", "ty", "ruff"],
+        },
+        "Markdown": {
+            // Wrap text according to the previously defined preferred line length.
+            "soft_wrap": "preferred_line_length",
+
+            // do not remove any trailing whitespace since line breaks in
+            // lists (without adding a new punctuation) rely on whitespaces.
+            "remove_trailing_whitespace_on_save": false,
+        },
+        "LaTeX": {
+            // Disable AI completions, it's latex...
+            "show_edit_predictions": false,
+
+            // Same as in Markdown
+            "soft_wrap": "preferred_line_length",
+
+            // Just a matter of linking. I like more compact fluent text-
+            "preferred_line_length": 110,
+        },
+    },
+    "lsp": {
+        "golangci-lint": {
+            "initialization_options": {
+                "command": [
+                    "golangci-lint",
+                    "run",
+                    "--output.json.path=stdout",
+                    "--output.text.path=",
+                    "--show-stats=false",
+                ],
+            },
+        },
+    },
+}
